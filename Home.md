@@ -46,4 +46,173 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 
 
 ## Source Code
+```C
+#include "Motor.h"
+#include "SerialRPCInterface.h"
+#include "Thread.h"
+#include "mbed.h"
+#include "rtos.h"
+#include "uLCD_4DGL.h"
+
+uLCD_4DGL uLCD(p9, p10, p11);
+Motor L(p24, p29, p30);
+Motor R(p21, p22, p23);
+SerialRPCInterface
+    rpcBT(p28,
+          p27); // a seperate BLE module for the remote procedure call interface
+Serial dev(p13, p14); // the "controller" BLE module receiving data form the
+                      // smartphone to control the car
+Mutex m;
+volatile bool valid_input = false;
+volatile bool is_tilt = true, is_backup = false;
+volatile float lSpeed = 0.0, rSpeed = 0.0;
+// RPC Variables Section
+// This ensures the variables below can be modified remotely
+int collision_on = true;
+float speedLimit = 0.95, sensitivityStep = 0.1;
+int detection_range = 170;
+RPCVariable<int> RPCcollision(&collision_on, "COLLISION_ON");
+RPCVariable<float> RPCspeedLimit(&speedLimit, "SPDLIM");
+RPCVariable<float> RPCspeedsensitivityStep(&sensitivityStep, "SENS");
+RPCVariable<int> RPCdetectionRange(&detection_range, "DT_THRESHOLD");
+/*
+    motor: RTOS function for controlling motor speed
+*/
+void motor() {
+  while (1) {
+    // set the speed to the desired value every 10 ms
+      L.speed(lSpeed);
+      R.speed(rSpeed);
+
+    Thread::wait(10);
+  }
+}
+
+union f_or_char { // for storing data from smartphone IMU
+  float f;
+  char c[4];
+};
+/*
+    tilt: processing IMU data, calculate tilt, and set new desired speed vals
+*/
+void tilt() {
+  char bchecksum = 0;
+  char temp = 0;
+  union f_or_char x, y, z;
+  while (1) {
+    m.lock();
+    bchecksum = 0;
+    if (dev.readable()) {
+      temp = dev.getc();
+      if (temp == '!') {
+        valid_input = false;
+        if (dev.getc() == 'A') { // Accelerometer data packet
+          for (int i = 0; i < 4; i++) {
+            temp = dev.getc();
+            x.c[i] = temp;
+            bchecksum = bchecksum + temp;
+          }
+          for (int i = 0; i < 4; i++) {
+            temp = dev.getc();
+            y.c[i] = temp;
+            bchecksum = bchecksum + temp;
+          }
+          for (int i = 0; i < 4; i++) {
+            temp = dev.getc();
+            z.c[i] = temp;
+            bchecksum = bchecksum + temp;
+          }
+          if (dev.getc() == char(~('!' + 'A' + bchecksum))) { // checksum OK?
+            if (x.f <= -0.4) {
+              // turn right, so reduce right motor speed
+              rSpeed -= 0.1;
+              if (rSpeed < 0) // avoid oversteering
+                rSpeed = 0;
+              valid_input = true;
+            } else if (x.f >= 0.4) {
+              // turn left
+              lSpeed -= 0.1;
+              if (lSpeed < 0) // avoid oversteering
+                lSpeed = 0;
+              valid_input = true;
+            }
+            if (y.f >= 0.3) {
+              // go foreward, the accelaration is based on the sensitivity set
+              rSpeed += sensitivityStep;
+              lSpeed += sensitivityStep;
+              valid_input = true;
+              back_up = false;
+            } else if (y.f <= -0.3) {
+              // go backward, the accelaration is based on the sensitivity set
+              rSpeed -= sensitivityStep;
+              lSpeed -= sensitivityStep;
+              back_up = true;
+              valid_input = true;
+            }
+            if (!valid_input) {
+              // if no valid input is received, the car should stop eventually
+              if (lSpeed > 0.1) {
+                lSpeed -= sensitivityStep;
+              } else if (lSpeed < -0.1) {
+                lSpeed += sensitivityStep;
+              } else {
+                lSpeed = 0;
+              }
+              if (rSpeed > 0.1) {
+                rSpeed -= sensitivityStep;
+              } else if (rSpeed < -0.1) {
+                rSpeed += sensitivityStep;
+              } else {
+                rSpeed = 0;
+              }
+            }
+            // check for left and right speed under the speed limit
+            if (lSpeed > speedLimit)
+              lSpeed = speedLimit;
+            if (rSpeed > speedLimit)
+              rSpeed = speedLimit;
+            if (lSpeed < -speedLimit)
+              lSpeed = -speedLimit;
+            if (rSpeed < -speedLimit)
+              rSpeed = -speedLimit;
+          }
+        }
+      } else {
+        lSpeed = 0;
+        rSpeed = 0;
+      }
+    }
+    m.unlock();
+    Thread::wait(50);
+  }
+}
+
+int main() {
+  Thread thread1(tilt);   // RTOS thread for controlling
+  Thread thread2(motor);  // RTOS thread for motor
+  uLCD.baudrate(3000000); // maximize the baud of uLCD so it refreshes faster
+  // RTOS thread for uLCD display
+  while (1) {
+    m.lock();
+    uLCD.color(WHITE);
+    uLCD.text_height(2);
+    uLCD.text_width(2);
+    uLCD.printf("\n\nPWR_LIM:\n");
+    uLCD.color(GREEN);
+    uLCD.printf("%.1f%%\n\n", speedLimit * 100);
+    uLCD.color(WHITE);
+    uLCD.printf("SENS:");
+    uLCD.color(GREEN);
+    uLCD.printf("%.0f\n\n", sensitivityStep * 10);
+    uLCD.color(WHITE);
+
+    m.unlock();
+    Thread::wait(2000); // refresh every 2 secs
+    m.lock();
+    uLCD.cls();
+    m.unlock();
+  }
+}
+
+```
 ## Future Direction 
