@@ -65,7 +65,7 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 ### Motor Movement Module
 
 |  Dual H-Bridge TB6612FNG (Left Pins)  | Module | Mbed | Voltage Source | Motor |
-| ------------------------------------- | ------ | ---- | -------------- | ----- |
+| ------------------------------------- | ------ | ---- | -------------- | :---: |
 |                                       | A01    |      |                | LM Pos |
 |                                       | A02    |      |                | LM Neg |
 |                                       | B01    |      |                | RM Pos |
