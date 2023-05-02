@@ -40,7 +40,7 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 
 ## Schematic and Connection Guide
 
-| Remote Control Module|
+| Remote Control Module |
 | ------------------------------------- | ------ | ---- | -------------- |
 |                                       | **Module** | **Mbed** | **Voltage Source** |
 | **Adafruit Bluetooth LE (Phone Data)**    | TX     | p14  |                |
