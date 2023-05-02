@@ -40,9 +40,10 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 
 ## Schematic and Connection Guide
 
-|  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |
-| ------------------------------------- | ------ | ---- | -------------- |
-|                                       | TX     | p14  |                |
+### Remote Control Module
+|  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |     |  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |
+| ------------------------------------- | ------ | ---- | -------------- |     | ------------------------------------- | ------ | ---- | -------------- |
+|                                       | TX     | p14  |                |     |                                       | TX     | p14  |                |
 |                                       | TX     | p13  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
