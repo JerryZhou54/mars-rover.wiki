@@ -214,7 +214,7 @@ int main() {
     m.unlock();
   }
 }
-
+```
 pi camera part
 ```C
 import io
