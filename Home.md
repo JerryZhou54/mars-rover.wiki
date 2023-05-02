@@ -82,8 +82,9 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |                                       | AIN2     | p26  |                |       |
 |                                       | STBY     |      | VBAT           |       |
 
+### Block Diagram
 
-Pi Camera Web streaming setup guide
+### Pi Camera Web streaming setup guide
 1. Connect raspberrypi with picamera
 2. Connect raspberrypi and your device under the same wifi network
 3. Remote ssh into raspberrypi from your device, and run the python script (which can be found in the source code section)
