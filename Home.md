@@ -4,6 +4,8 @@
 
 **Georgia Institute of Technology**
 
+**ECE 4180 Final Project**
+
 
 ## Table of Content
 * [Project Idea](#project-idea)
