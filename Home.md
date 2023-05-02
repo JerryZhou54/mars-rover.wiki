@@ -88,6 +88,7 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 
 ### Block Diagram
 
+![image](https://drive.google.com/file/d/1gbq3cyUbafs5ZKss1dp5aa-jHgnmlkNk/view?usp=sharing)
 
 ### Pi Camera Web streaming setup guide
 1. Connect raspberrypi with picamera
