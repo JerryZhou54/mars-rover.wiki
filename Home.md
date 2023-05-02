@@ -41,9 +41,10 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 ## Schematic and Connection Guide
 
 ### Remote Control Module
-|  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |     |  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |
-| ------------------------------------- | ------ | ---- | -------------- |     | ------------------------------------- | ------ | ---- | -------------- |
-|                                       | TX     | p14  |                |     |                                       | TX     | p14  |                |
+
+|  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |
+| ------------------------------------- | ------ | ---- | -------------- |
+|                                       | TX     | p14  |                |
 |                                       | TX     | p13  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
@@ -60,6 +61,26 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |                                       | RST    | p11  |                |
 |                                       | 5V     |      | VBAT           |
 |                                       | GND    | GND  | GND            |
+
+### Motor Movement Module
+
+|  Dual H-Bridge TB6612FNG (Left Pins)  | Module | Mbed | Voltage Source | Motor |
+| ------------------------------------- | ------ | ---- | -------------- | ----- |
+|                                       | A01    |      |                | Left Motor Red       |
+|                                       | A02    |      |                | Left Motor Blk       |
+|                                       | B01    |      |                | Right Motor Blk      |
+|                                       | B02    |      |                | Right Motor Red      |
+|                                       | VM     |      | VBAT           |       |
+|                                       | VCC    |      | VBAT           |       |
+|                                       | GND    | GND  | GND            |       |
+| **Dual H-Bridge TB6612FNG (Right Pins)**  | **Module** | **Mbed** | **Voltage Source** | **Motor** |
+|                                       | PWMA     | p21  |                |       |
+|                                       | AIN1     | p22  |                |       |
+|                                       | AIN2     | p23  |                |       |
+|                                       | PWMB     | p24  |                |       |
+|                                       | AIN1     | p25  |                |       |
+|                                       | AIN2     | p26  |                |       |
+|                                       | STBY     |      | VBAT           |       |
 
 
 Pi Camera Web streaming setup guide
