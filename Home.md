@@ -82,7 +82,12 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |                                       | AIN2     | p26  |                |       |
 |                                       | STBY     |      | VBAT           |       |
 
+### Pi-Camera Module
+|  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |
+| ------------------------------------- | ------ | ---- | -------------- |
+
 ### Block Diagram
+
 
 ### Pi Camera Web streaming setup guide
 1. Connect raspberrypi with picamera
