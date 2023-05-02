@@ -42,24 +42,21 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 
 | Remote Control Module                 | Module | Mbed | Voltage Source |
 | ------------------------------------- | ------ | ---- | -------------- |
-| Adafruit Bluetooth LE (Phone Data)    | TX     | p14  |                |
+| **Adafruit Bluetooth LE (Phone Data)**    | TX     | p14  |                |
 |                                       | TX     | p13  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
 |                                       | GND    | GND  | GND            |
-| ------------------------------------- | ------ | ---- | -------------- |
-| Adafruit Bluetooth LE (RPC Control)   | TX     | p27  |                |
+| **Adafruit Bluetooth LE (RPC Control)**   | TX     | p27  |                |
 |                                       | RX     | p28  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
 |                                       | GND    | GND  | GND            |
-| ------------------------------------- | ------ | ---- | -------------- |
-| LCD uLCD-144-G2                       | TX     | p10  |                |
+| **LCD uLCD-144-G2**                       | TX     | p10  |                |
 |                                       | RX     | p0   |                |
 |                                       | RST    | p11  |                |
 |                                       | 5V     |      | VBAT           |
 |                                       | GND    | GND  | GND            |
-| ------------------------------------- | ------ | ---- | -------------- | 
 
 
 Pi Camera Web streaming setup guide
