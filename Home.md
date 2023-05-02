@@ -40,22 +40,21 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 
 ## Schematic and Connection Guide
 
-| Remote Control Module |
+|  Adafruit Bluetooth LE (Phone Data)   | Module | Mbed | Voltage Source |
 | ------------------------------------- | ------ | ---- | -------------- |
-|                                       | **Module** | **Mbed** | **Voltage Source** |
-| **Adafruit Bluetooth LE (Phone Data)**    | TX     | p14  |                |
+|                                       | TX     | p14  |                |
 |                                       | TX     | p13  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
 |                                       | GND    | GND  | GND            |
-|                                       | **Module** | **Mbed** | **Voltage Source** |
-| **Adafruit Bluetooth LE (RPC Control)** | TX     | p27  |                |
+| **Adafruit Bluetooth LE (RPC Control)** | **Module** | **Mbed** | **Voltage Source** |
+|                                       | TX     | p27  |                |
 |                                       | RX     | p28  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
 |                                       | GND    | GND  | GND            |
-|                                       | **Module** | **Mbed** | **Voltage Source** |
-| **LCD uLCD-144-G2**                   | TX     | p10  |                |
+| **LCD uLCD-144-G2**                   | **Module** | **Mbed** | **Voltage Source** |
+|                                       | TX     | p10  |                |
 |                                       | RX     | p0   |                |
 |                                       | RST    | p11  |                |
 |                                       | 5V     |      | VBAT           |
