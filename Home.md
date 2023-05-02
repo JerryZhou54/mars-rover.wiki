@@ -47,13 +47,14 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
 |                                       | GND    | GND  | GND            |
-| **Adafruit Bluetooth LE (RPC Control)**   | **Module** | **Mbed** | **Voltage Source** |
-|                                       | TX     | p27  |                |
+|                                       | **Module** | **Mbed** | **Voltage Source** |
+| **Adafruit Bluetooth LE (RPC Control)** | TX     | p27  |                |
 |                                       | RX     | p28  |                |
 |                                       | CTS    | GND  | GND            |
 |                                       | VIN    | VBAT | VBAT           |
 |                                       | GND    | GND  | GND            |
-| **LCD uLCD-144-G2**                       | TX     | p10  |                |
+|                                       | **Module** | **Mbed** | **Voltage Source** |
+| **LCD uLCD-144-G2**                   | TX     | p10  |                |
 |                                       | RX     | p0   |                |
 |                                       | RST    | p11  |                |
 |                                       | 5V     |      | VBAT           |
