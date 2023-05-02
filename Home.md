@@ -38,6 +38,11 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |              | 5V Power bank for mbed and Pi                   |
 
 ## Schematic and Connection Guide
+Pi Camera Web streaming setup guide
+1. Connect raspberrypi with picamera
+2. Connect raspberrypi and your device under the same wifi network
+3. Remote ssh into raspberrypi from your device, and run the python script (which can be found in the source code section)
+4. Now you can see the live stream by visiting http://raspberrypi:8000 from any device you want!
 ## Demo
 
 [Bluetooth RPC Demo Video](https://www.youtube.com/watch?v=wnsmShq-s0k)
