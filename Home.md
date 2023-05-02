@@ -220,14 +220,17 @@ int main() {
 
 **By the project, the following achievements are accomplished**
 - Rover is responsive to tilting  
-  - Steer left / right, forward / backward based on smartphone’s tilting  
+  - Steer left / right, forward / backward based on the smartphone’s tilting  
   - Minimized oversteering  
   - Accelerates and decelerates based on tilting and sensitivity parameter  
 - Mode adjustment & Device Status display
   - Make our rover highly configurable and user friendly
 - PiCamera Live Streaming
-  - High frame rate and video quality
-**Further Improvement includes**
-- Collision detection
-- Solar Panel
+  - High frame rate and video quality  
+
+**Further Improvement includes**  
+- Collision detection 
+  - Using sonar to obtain distance and setting interrupt to stop the rover 
+- Solar Panel 
+  - Given the power consumption, the solar panel may not be feasible due to the surface area required and its weight 
 
