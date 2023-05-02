@@ -12,6 +12,7 @@ Demonstration: [Add links here]
 * [Project Idea](#project-idea)
 * [Parts List](#parts-list)
 * [Schematic and Connection Guide](#schematic-and-connection-guide)
+* [Demo](#demo)
 * [Source Code](#source-code)
 * [Future Direction](#future-direction)
 ## Project Idea
@@ -40,5 +41,9 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |              | 5V Power bank for mbed and Pi                   |
 
 ## Schematic and Connection Guide
+## Demo
+
+[Bluetooth RPC Demo Video](https://www.youtube.com/watch?v=wnsmShq-s0k)
+
 ## Source Code
 ## Future Direction 
