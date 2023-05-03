@@ -59,7 +59,7 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 |                                       | GND    | GND  | GND            |
 | **LCD uLCD-144-G2**                   | **Module** | **Mbed** | **Voltage Source** |
 |                                       | TX     | p10  |                |
-|                                       | RX     | p0   |                |
+|                                       | RX     | p9   |                |
 |                                       | RST    | p11  |                |
 |                                       | 5V     |      | VBAT           |
 |                                       | GND    | GND  | GND            |
