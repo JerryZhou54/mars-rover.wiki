@@ -70,8 +70,8 @@ The idea of our project is inspired by the NASA Mars Exploration Rovers that can
 | ------------------------------------- | ------ | ---- | -------------- | :---: |
 |                                       | A01    |      |                | LM Pos |
 |                                       | A02    |      |                | LM Neg |
-|                                       | B01    |      |                | RM Pos |
-|                                       | B02    |      |                | RM Neg |
+|                                       | B01    |      |                | RM Neg |
+|                                       | B02    |      |                | RM Pos |
 |                                       | VM     |      | VBAT           |       |
 |                                       | VCC    |      | VBAT           |       |
 |                                       | GND    | GND  | GND            |       |
